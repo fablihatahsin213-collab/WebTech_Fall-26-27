@@ -8,7 +8,7 @@
         </head>
     <body id="users">
         <div class="hdr">
-            <img src="pabekothay logo 1.jpeg" id="logo" alt="PabeKothay logo">
+            <img src="pabekothay logo 1.jpeg" id="logo">
             <h2>PabeKothay </h2>
             <p class="tag">Find what you need, share what you have</p>
             <p class="port">Admin Portal</p>
@@ -81,16 +81,20 @@
                                 <td>CSE</td>
                                 <td>
                                     <select id="userType1" class="utype">
-                                        <option value="student" selected>Student</option>
+                                        <option value="" selected>Select user type</option>
+                                        <option value="student">Student</option>
                                         <option value="delivery-man">Delivery Man</option>
                                         <option value="admin">Admin</option>
                                     </select>
+                                    <p id="userTypeErr1"></p>
                                 </td>
                                 <td>
                                     <select id="userStatus1" class="ustat">
-                                        <option value="active" selected>Active</option>
+                                        <option value="" selected>Select status</option>
+                                        <option value="active">Active</option>
                                         <option value="inactive">Inactive</option>
                                     </select>
+                                    <p id="userStatusErr1"></p>
                                 </td>
                                 <td>
                                     <button class="upd" type="button" onclick="validate_data('userStatus1', 'userType1', 'userStatusErr1', 'userTypeErr1')">Update</button>
@@ -106,16 +110,20 @@
                                 <td>BBA</td>
                                 <td>
                                     <select id="userType2" class="utype">
-                                        <option value="student" selected>Student</option>
+                                        <option value="" selected>Select user type</option>
+                                        <option value="student">Student</option>
                                         <option value="delivery-man">Delivery Man</option>
                                         <option value="admin">Admin</option>
                                     </select>
+                                    <p id="userTypeErr2"></p>
                                 </td>
                                 <td>
                                     <select id="userStatus2" class="ustat">
+                                        <option value="" selected>Select status</option>
                                         <option value="active">Active</option>
-                                        <option value="inactive" selected>Inactive</option>
+                                        <option value="inactive">Inactive</option>
                                     </select>
+                                    <p id="userStatusErr2"></p>
                                 </td>
                                 <td>
                                     <button class="upd" type="button" onclick="validate_data('userStatus2', 'userType2', 'userStatusErr2', 'userTypeErr2')">Update</button>
@@ -131,16 +139,20 @@
                                 <td>EEE</td>
                                 <td>
                                     <select id="userType3" class="utype">
-                                        <option value="student" selected>Student</option>
+                                        <option value="" selected>Select user type</option>
+                                        <option value="student">Student</option>
                                         <option value="delivery-man">Delivery Man</option>
                                         <option value="admin">Admin</option>
                                     </select>
+                                    <p id="userTypeErr3"></p>
                                 </td>
                                 <td>
                                     <select id="userStatus3" class="ustat">
-                                        <option value="active" selected>Active</option>
+                                        <option value="" selected>Select status</option>
+                                        <option value="active">Active</option>
                                         <option value="inactive">Inactive</option>
                                     </select>
+                                    <p id="userStatusErr3"></p>
                                 </td>
                                 <td>
                                     <button class="upd" type="button" onclick="validate_data('userStatus3', 'userType3', 'userStatusErr3', 'userTypeErr3')">Update</button>

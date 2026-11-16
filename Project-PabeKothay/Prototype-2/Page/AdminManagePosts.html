@@ -8,7 +8,7 @@
         </head>
     <body id="posts">
         <div class="hdr">
-            <image src="pabekothay logo 1.jpeg" id="logo"></image>
+            <img src="pabekothay logo 1.jpeg" id="logo">
             <h2>PabeKothay </h2>
             <p class="tag">Find what you need, share what you have</p>
             <p class="port">Admin Portal</p>
@@ -35,11 +35,12 @@
                         </select>
 
                         <select id="postFilterStatus" name="status">
-                            <option value="">All statuses</option>
+                            <option value="" selected>All statuses</option>
                             <option value="active">Active</option>
                             <option value="pending">Pending</option>
                             <option value="rejected">Rejected</option>
                         </select>
+                        <p id="postFilterStatusErr"></p>
 
                         <input type="submit" value="Search">
                         </form>
@@ -49,11 +50,12 @@
 
                             <label for="postBulkAction">Bulk action</label>
                             <select id="postBulkAction" name="bulkAction">
-                                <option value="">Choose action</option>
+                                <option value="" selected>Choose action</option>
                                 <option value="active">Active</option>
                                 <option value="pending">Pending</option>
                                 <option value="rejected">Rejected</option>
                             </select>
+                            <p id="postBulkActionErr"></p>
                             <button type="button" onclick="validate_data('postFilterStatus', 'postBulkAction', 'postFilterStatusErr', 'postBulkActionErr')">Apply</button>
                             <button type="button" onclick="reset_data('postFilterStatus', 'postBulkAction', 'postFilterStatusErr', 'postBulkActionErr')">Reset</button>
                         </div>
@@ -79,10 +81,12 @@
                                         <td>Books</td>
                                         <td>
                                             <select id="postStatus1">
-                                                <option value="active" selected>Active</option>
+                                                <option value="" selected>Select status</option>
+                                                <option value="active">Active</option>
                                                 <option value="pending">Pending</option>
                                                 <option value="rejected">Rejected</option>
                                             </select>
+                                            <p id="postStatusErr1"></p>
                                         </td>
                                         <td>
                                             <button class="upd" type="button" onclick="validate_post_status('postStatus1', 'postStatusErr1')">Update</button>
@@ -97,10 +101,12 @@
                                         <td>Lab kits</td>
                                         <td>
                                             <select id="postStatus2">
+                                                <option value="" selected>Select status</option>
                                                 <option value="active">Active</option>
-                                                <option value="pending" selected>Pending</option>
+                                                <option value="pending">Pending</option>
                                                 <option value="rejected">Rejected</option>
                                             </select>
+                                            <p id="postStatusErr2"></p>
                                         </td>
                                         <td>
                                             <button class="upd" type="button" onclick="validate_post_status('postStatus2', 'postStatusErr2')">Update</button>
@@ -115,10 +121,12 @@
                                         <td>Accessories</td>
                                         <td>
                                             <select id="postStatus3">
+                                                <option value="" selected>Select status</option>
                                                 <option value="active">Active</option>
-                                                <option value="pending" selected>Pending</option>
+                                                <option value="pending">Pending</option>
                                                 <option value="rejected">Rejected</option>
                                             </select>
+                                            <p id="postStatusErr3"></p>
                                         </td>
                                         <td>
                                             <button class="upd" type="button" onclick="validate_post_status('postStatus3', 'postStatusErr3')">Update</button>

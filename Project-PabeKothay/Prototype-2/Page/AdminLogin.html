@@ -8,7 +8,7 @@
     </head>
     <body id="log">
         <header class="hdr">
-            <img src="pabekothay logo 1.jpeg" id="logo" alt="PabeKothay logo">
+            <img src="pabekothay logo 1.jpeg" id="logo">
             <h2>PabeKothay </h2>
             <p class="tag">Find what you need, share what you have</p>
             <p class="port">Admin Portal</p>
@@ -22,15 +22,17 @@
 
             <div class="log-card">
                 <h2 id="loginTitle">Log in to your account</h2>
-                <form id="loginForm" method="post">
+                <form id="loginForm" onsubmit="return validate_login()">
                     <div class="log-field">
                         <label for="email">Official work email</label>
-                        <input id="email" name="email" type="email" autocomplete="email" required>
+                        <input id="email" name="email" type="email" >
+                        <p id="emailErr"></p>
                     </div>
 
                     <div class="log-field">
                         <label for="pass">Password</label>
-                        <input id="pass" name="password" type="password" autocomplete="current-password" required>
+                        <input id="pass" name="password" type="password">
+                        <p id="passErr"></p>
                     </div>
 
                     <div class="log-actions">
