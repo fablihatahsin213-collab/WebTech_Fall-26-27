@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 include "../../Controller/AdminLoginController.php";
 ?>
 <!DOCTYPE html>
@@ -24,19 +24,25 @@ include "../../Controller/AdminLoginController.php";
 
             <div class="log-card">
                 <h2 id="loginTitle">Log in to your account</h2>
-                <?php if ($Message !== ""): ?><p class="set-err"><?php echo htmlspecialchars($Message, ENT_QUOTES, "UTF-8"); ?></p><?php endif; ?>
+                <?php if ($Message !== ""): ?><p class="set-err"><?php echo htmlspecialchars($Message); ?></p><?php endif; ?>
                 <form id="loginForm" method="post" action="">
+                    <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($csrfToken); ?>">
                     <div class="log-field">
                         <label for="email">Official work email</label>
-                        <input id="email" name="email" type="email" value="<?php echo htmlspecialchars($Email ?? "", ENT_QUOTES, "UTF-8"); ?>">
-                        <p id="emailErr"><?php echo htmlspecialchars($EmailError ?? "", ENT_QUOTES, "UTF-8"); ?></p>
+                        <input id="email" name="email" type="email" maxlength="50" required value="<?php echo htmlspecialchars($Email); ?>">
+                        <p id="emailErr"><?php echo htmlspecialchars($EmailError); ?></p>
                     </div>
 
                     <div class="log-field">
                         <label for="pass">Password</label>
-                        <input id="pass" name="password" type="password">
-                        <p id="passErr"><?php echo htmlspecialchars($PasswordError ?? "", ENT_QUOTES, "UTF-8"); ?></p>
+                        <input id="pass" name="password" type="password" required>
+                        <p id="passErr"><?php echo htmlspecialchars($PasswordError); ?></p>
                     </div>
+
+                    <label class="remember">
+                        <input type="checkbox" name="remember" value="1" <?php echo $Remember ? "checked" : ""; ?>>
+                        Remember my email
+                    </label>
 
                     <div class="log-actions">
                         <button type="submit">Log in</button>

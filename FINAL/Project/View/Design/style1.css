@@ -90,7 +90,7 @@ body {
 }
 
 body#posts .side a[href="AdminManagePosts.html"],
-body#users .side a[href="AdminManageUsers.html"],
+body#users .side a[href="AdminManageUsers.php"],
 body#req .side a[href="AdminManageRequests.html"] {
     background-color: #0F6E56;
     border-left: 4px solid #D85A30;
@@ -136,6 +136,40 @@ input[type="text"] {
 
 .srch input[type="text"] {
     width: 83%;
+}
+
+.manage-message {
+    padding: 10px 12px;
+    border: 1px solid #DDE7E3;
+}
+
+.manage-message.success {
+    background-color: #E8F3EF;
+    color: #0F6E56;
+}
+
+.manage-message.error {
+    background-color: #FCEBEC;
+    color: #922E2E;
+}
+
+.user-add {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 10px;
+    align-items: end;
+}
+
+form.user-add label {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin: 0;
+}
+
+.user-add input[type="text"],
+.user-add select {
+    width: 100%;
 }
 
 select {
@@ -562,6 +596,19 @@ body#log .port {
     margin-top: 4px;
     color: #B33A3A;
     font-size: 12px;
+}
+
+.remember {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #52635F;
+}
+
+.remember input {
+    width: auto;
+    height: auto;
+    margin: 0;
 }
 
 .log-actions {

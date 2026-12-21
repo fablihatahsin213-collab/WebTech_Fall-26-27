@@ -1,13 +1,26 @@
-﻿<?php
+<?php
 if (session_status() !== PHP_SESSION_ACTIVE) {
     session_start();
 }
 require_once __DIR__ . "/../Model/db.php";
 
+function getAdminRegistrationInput($name)
+{
+    $value = $_POST[$name] ?? "";
+    return is_string($value) ? $value : "";
+}
+
+function registrationTextLength($value)
+{
+    return function_exists("mb_strlen") ? mb_strlen($value) : strlen($value);
+}
+
 function validateFullName($FullName)
 {
     if ($FullName === "") return "Full Name Is Required";
-    if (!preg_match("/^[a-zA-Z. ]{3,50}$/", $FullName)) return "Name Must be 3-50 letters (Space and dot will be allowed)";
+    if (!preg_match("/^[\p{L}][\p{L} .'-]{2,49}$/u", $FullName)) {
+        return "Name Must be 3-50 letters (spaces, dots, apostrophes, and hyphens are allowed)";
+    }
     return "";
 }
 
@@ -21,6 +34,7 @@ function validatePhone($Phone)
 function validateEmail($Email)
 {
     if ($Email === "") return "Email Is Required";
+    if (strlen($Email) > 50) return "Email Must be 50 Characters or Fewer";
     if (!filter_var($Email, FILTER_VALIDATE_EMAIL)) return "Enter a Valid Email Address";
     return "";
 }
@@ -72,42 +86,62 @@ $Password = $ConfirmPassword = "";
 $FullNameError = $EmailError = $PhoneError = $DateOfBirthError = "";
 $GenderError = $DepartmentError = $PasswordError = $ConfirmPasswordError = "";
 $Message = "";
+$csrfToken = $_SESSION["admin_registration_csrf"] ?? "";
+if (!is_string($csrfToken) || $csrfToken === "") {
+    $csrfToken = bin2hex(random_bytes(32));
+    $_SESSION["admin_registration_csrf"] = $csrfToken;
+}
+
+if (isset($_SESSION["registered_email"]) && is_string($_SESSION["registered_email"])) {
+    $Email = $_SESSION["registered_email"];
+}
 
 if (($_SERVER["REQUEST_METHOD"] ?? "") === "POST") {
-    $FullName = trim($_POST["fullName"] ?? "");
-    $Email = trim($_POST["email"] ?? "");
-    $Phone = trim($_POST["phone"] ?? "");
-    $DateOfBirth = trim($_POST["dateOfBirth"] ?? "");
-    $Gender = trim($_POST["gender"] ?? "");
-    $Department = trim($_POST["department"] ?? "");
-    $Password = $_POST["password"] ?? "";
-    $ConfirmPassword = $_POST["confirmPassword"] ?? "";
+    $postedToken = getAdminRegistrationInput("csrf_token");
+    if (!hash_equals($csrfToken, $postedToken)) {
+        $Message = "Your form session expired. Please reload the page and try again.";
+    } else {
+        $FullName = trim(getAdminRegistrationInput("fullName"));
+        $Email = trim(getAdminRegistrationInput("email"));
+        $Phone = trim(getAdminRegistrationInput("phone"));
+        $DateOfBirth = trim(getAdminRegistrationInput("dateOfBirth"));
+        $Gender = trim(getAdminRegistrationInput("gender"));
+        $Department = trim(getAdminRegistrationInput("department"));
+        $Password = getAdminRegistrationInput("password");
+        $ConfirmPassword = getAdminRegistrationInput("confirmPassword");
 
-    $FullNameError = validateFullName($FullName);
-    $EmailError = validateEmail($Email);
-    $PhoneError = validatePhone($Phone);
-    $DateOfBirthError = validateDateOfBirth($DateOfBirth);
-    $GenderError = validateGender($Gender);
-    $DepartmentError = validateDepartment($Department);
-    $PasswordError = validatePassword($Password);
-    $ConfirmPasswordError = validateConfirmPassword($Password, $ConfirmPassword);
+        $FullNameError = validateFullName($FullName);
+        if ($FullName !== "" && registrationTextLength($FullName) > 50) {
+            $FullNameError = "Name Must be 50 Characters or Fewer";
+        }
+        $EmailError = validateEmail($Email);
+        $PhoneError = validatePhone($Phone);
+        $DateOfBirthError = validateDateOfBirth($DateOfBirth);
+        $GenderError = validateGender($Gender);
+        $DepartmentError = validateDepartment($Department);
+        $PasswordError = validatePassword($Password);
+        $ConfirmPasswordError = validateConfirmPassword($Password, $ConfirmPassword);
 
-    if ($FullNameError === "" && $EmailError === "" && $PhoneError === "" && $DateOfBirthError === "" && $GenderError === "" && $DepartmentError === "" && $PasswordError === "" && $ConfirmPasswordError === "") {
-        try {
-            $db = new Database();
-            if ($db->adminEmailExists($Email)) {
-                $EmailError = "Email Already Exists";
-            } elseif ($db->createAdmin($FullName, $Email, $Phone, $DateOfBirth, $Gender, $Department, $Password)) {
-                $_SESSION["registered"] = true;
-                $_SESSION["email"] = $Email;
-                $Message = "Registration Successful";
-                setcookie("registered_email", $Email, time() + 86400 * 3, "/");
-            } else {
-                $Message = "Registration Failed";
+        if ($FullNameError === "" && $EmailError === "" && $PhoneError === "" && $DateOfBirthError === "" && $GenderError === "" && $DepartmentError === "" && $PasswordError === "" && $ConfirmPasswordError === "") {
+            try {
+                $db = new Database();
+                if ($db->adminEmailExists($Email)) {
+                    $EmailError = "Email Already Exists";
+                } elseif ($db->createAdmin($FullName, $Email, $Phone, $DateOfBirth, $Gender, $Department, $Password)) {
+                    $_SESSION["registered"] = true;
+                    $_SESSION["registered_email"] = $Email;
+                    $Message = "Registration Successful. You can now log in.";
+                } else {
+                    $Message = "Registration Failed";
+                }
+            } catch (mysqli_sql_exception $e) {
+                error_log("Admin registration database error: " . $e->getMessage());
+                if ($e->getCode() === 1062) {
+                    $EmailError = "Email Already Exists";
+                } else {
+                    $Message = "Cannot save registration. Check that MySQL is running and the pabekothay database is available.";
+                }
             }
-        } catch (mysqli_sql_exception $e) {
-            error_log("Admin registration database error: " . $e->getMessage());
-            $Message = "Cannot save registration. Check that MySQL is running, the pabekothay database exists, and the admins table has been created.";
         }
     }
 }

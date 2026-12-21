@@ -31,7 +31,7 @@ function validate_login() {
         return false;
     }
 
-    window.location.href = "AdminDashboard.html";
+    window.location.href = "AdminDashboard.php";
     return false;
 }
 

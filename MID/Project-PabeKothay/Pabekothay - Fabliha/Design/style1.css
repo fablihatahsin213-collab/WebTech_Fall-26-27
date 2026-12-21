@@ -89,9 +89,9 @@ body {
     left: 12px;
 }
 
-body#posts .side a[href="AdminManagePosts.html"],
-body#users .side a[href="AdminManageUsers.html"],
-body#req .side a[href="AdminManageRequests.html"] {
+body#posts .side a[href="AdminManagePosts.php"],
+body#users .side a[href="AdminManageUsers.php"],
+body#req .side a[href="AdminManageRequests.php"] {
     background-color: #0F6E56;
     border-left: 4px solid #D85A30;
     color: white;
@@ -734,7 +734,7 @@ body#set .side a {
     color: #397366;
 }
 
-body#set .side a[href="AdminSettings.html"] {
+body#set .side a[href="AdminSettings.php"] {
     background-color: #0F6E56;
     border-left: 4px solid #D85A30;
     color: white;
