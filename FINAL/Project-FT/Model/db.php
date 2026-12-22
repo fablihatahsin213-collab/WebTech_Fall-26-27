@@ -4,7 +4,7 @@ class Database
     private $host = "localhost";
     private $user = "root";
     private $pass = "";
-    private $dbname = "pabekothay_ft";
+    private $dbname = "pabekothay";
     private $conn;
 
     public function __construct()

@@ -28,11 +28,11 @@
             <h1>Manage Posts</h1>
             <p>Review marketplace listings and availability</p>
 
-            <?php if ($message !== ""): ?>
+            <?php if ($message !== "") { ?>
                 <p class="manage-message <?php echo $messageType === "error" ? "error" : "success"; ?>">
                     <?php echo htmlspecialchars($message); ?>
                 </p>
-            <?php endif; ?>
+            <?php } ?>
 
             <form method="get" action="">
                 <input
@@ -43,25 +43,25 @@
                 >
                 <select name="category">
                     <option value="">All categories</option>
-                    <?php foreach ($postCategories as $postCategory): ?>
+                    <?php foreach ($postCategories as $postCategory) { ?>
                         <option
                             value="<?php echo htmlspecialchars($postCategory); ?>"
                             <?php echo $category === $postCategory ? "selected" : ""; ?>
                         >
                             <?php echo htmlspecialchars($postCategory); ?>
                         </option>
-                    <?php endforeach; ?>
+                    <?php } ?>
                 </select>
                 <select name="status">
                     <option value="">All statuses</option>
-                    <?php foreach ($postStatuses as $statusValue => $statusLabel): ?>
+                    <?php foreach ($postStatuses as $statusValue => $statusLabel) { ?>
                         <option
                             value="<?php echo htmlspecialchars($statusValue); ?>"
                             <?php echo $statusFilter === $statusValue ? "selected" : ""; ?>
                         >
                             <?php echo htmlspecialchars($statusLabel); ?>
                         </option>
-                    <?php endforeach; ?>
+                    <?php } ?>
                 </select>
                 <input type="submit" value="Search">
             </form>
@@ -76,11 +76,11 @@
                     <label for="postBulkAction">Bulk action</label>
                     <select id="postBulkAction" name="bulk_action">
                         <option value="">Choose action</option>
-                        <?php foreach ($postStatuses as $statusValue => $statusLabel): ?>
+                        <?php foreach ($postStatuses as $statusValue => $statusLabel) { ?>
                             <option value="<?php echo htmlspecialchars($statusValue); ?>">
                                 <?php echo htmlspecialchars($statusLabel); ?>
                             </option>
-                        <?php endforeach; ?>
+                        <?php } ?>
                     </select>
                     <button type="submit" name="action" value="bulk">Apply</button>
                     <button type="reset">Reset</button>
@@ -98,12 +98,12 @@
                             </tr>
                         </thead>
                         <tbody>
-                            <?php if (!$posts): ?>
+                            <?php if (!$posts) { ?>
                                 <tr>
                                     <td colspan="5">No posts found.</td>
                                 </tr>
-                            <?php else: ?>
-                                <?php foreach ($posts as $post): ?>
+                            <?php } else { ?>
+                                <?php foreach ($posts as $post) { ?>
                                     <?php $recordId = (int) $post["id"]; ?>
                                     <tr>
                                         <td>
@@ -119,14 +119,14 @@
                                         <td><?php echo htmlspecialchars($post["category"]); ?></td>
                                         <td>
                                             <select name="post_statuses[<?php echo $recordId; ?>]">
-                                                <?php foreach ($postStatuses as $statusValue => $statusLabel): ?>
+                                                <?php foreach ($postStatuses as $statusValue => $statusLabel) { ?>
                                                     <option
                                                         value="<?php echo htmlspecialchars($statusValue); ?>"
                                                         <?php echo $post["status"] === $statusValue ? "selected" : ""; ?>
                                                     >
                                                         <?php echo htmlspecialchars($statusLabel); ?>
                                                     </option>
-                                                <?php endforeach; ?>
+                                                <?php } ?>
                                             </select>
                                         </td>
                                         <td>
@@ -140,8 +140,8 @@
                                             </button>
                                         </td>
                                     </tr>
-                                <?php endforeach; ?>
-                            <?php endif; ?>
+                                <?php } ?>
+                            <?php } ?>
                         </tbody>
                     </table>
                 </div>

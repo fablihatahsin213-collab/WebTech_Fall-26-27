@@ -24,9 +24,9 @@ include "../../Controller/AdminRegController.php";
 
             <div class="reg-card">
                 <h2 id="regTitle">Admin Registration Form</h2>
-                <?php if (!empty($Message)): ?>
+                <?php if (!empty($Message)) { ?>
                     <p class="set-err"><?php echo htmlspecialchars($Message); ?></p>
-                <?php endif; ?>
+                <?php } ?>
                 <form id="regForm" method="post" action="" novalidate>
                     <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($csrfToken); ?>">
                     <div class="reg-fields">

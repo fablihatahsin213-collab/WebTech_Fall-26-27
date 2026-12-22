@@ -28,33 +28,33 @@
             <h1>Manage Requests</h1>
             <p>Review buy and exchange requests</p>
 
-            <?php if ($message !== ""): ?>
+            <?php if ($message !== "") { ?>
                 <p class="manage-message"><?php echo htmlspecialchars($message); ?></p>
-            <?php endif; ?>
+            <?php } ?>
 
             <form class="rfilter" method="get" action="">
                 <select name="type">
                     <option value="">All Requests</option>
-                    <?php foreach ($requestTypes as $typeValue => $typeLabel): ?>
+                    <?php foreach ($requestTypes as $typeValue => $typeLabel) { ?>
                         <option
                             value="<?php echo htmlspecialchars($typeValue); ?>"
                             <?php echo $type === $typeValue ? "selected" : ""; ?>
                         >
                             <?php echo htmlspecialchars($typeLabel); ?> Requests
                         </option>
-                    <?php endforeach; ?>
+                    <?php } ?>
                 </select>
 
                 <select name="status">
                     <option value="">All statuses</option>
-                    <?php foreach ($requestStatuses as $statusValue => $statusLabel): ?>
+                    <?php foreach ($requestStatuses as $statusValue => $statusLabel) { ?>
                         <option
                             value="<?php echo htmlspecialchars($statusValue); ?>"
                             <?php echo $status === $statusValue ? "selected" : ""; ?>
                         >
                             <?php echo htmlspecialchars($statusLabel); ?>
                         </option>
-                    <?php endforeach; ?>
+                    <?php } ?>
                 </select>
 
                 <input type="submit" value="Filter">
@@ -75,38 +75,38 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <?php if (!$requests): ?>
+                        <?php if (!$requests) { ?>
                             <tr>
                                 <td colspan="5">No requests found.</td>
                             </tr>
-                        <?php else: ?>
-                            <?php foreach ($requests as $request): ?>
+                        <?php } else { ?>
+                            <?php foreach ($requests as $request) { ?>
                                 <?php $requestId = (int) $request["id"]; ?>
                                 <tr>
                                     <td><?php echo htmlspecialchars($request["item_name"]); ?></td>
                                     <td><?php echo htmlspecialchars($request["requester_name"]); ?></td>
                                     <td>
                                         <select name="request_types[<?php echo $requestId; ?>]">
-                                            <?php foreach ($requestTypes as $typeValue => $typeLabel): ?>
+                                            <?php foreach ($requestTypes as $typeValue => $typeLabel) { ?>
                                                 <option
                                                     value="<?php echo htmlspecialchars($typeValue); ?>"
                                                     <?php echo $request["request_type"] === $typeValue ? "selected" : ""; ?>
                                                 >
                                                     <?php echo htmlspecialchars($typeLabel); ?>
                                                 </option>
-                                            <?php endforeach; ?>
+                                            <?php } ?>
                                         </select>
                                     </td>
                                     <td>
                                         <select name="request_statuses[<?php echo $requestId; ?>]">
-                                            <?php foreach ($requestStatuses as $statusValue => $statusLabel): ?>
+                                            <?php foreach ($requestStatuses as $statusValue => $statusLabel) { ?>
                                                 <option
                                                     value="<?php echo htmlspecialchars($statusValue); ?>"
                                                     <?php echo $request["status"] === $statusValue ? "selected" : ""; ?>
                                                 >
                                                     <?php echo htmlspecialchars($statusLabel); ?>
                                                 </option>
-                                            <?php endforeach; ?>
+                                            <?php } ?>
                                         </select>
                                     </td>
                                     <td>
@@ -115,8 +115,8 @@
                                         </button>
                                     </td>
                                 </tr>
-                            <?php endforeach; ?>
-                        <?php endif; ?>
+                            <?php } ?>
+                        <?php } ?>
                     </tbody>
                 </table>
             </form>

@@ -28,9 +28,9 @@
             <h1>Settings</h1>
             <p>Update your account password</p>
 
-            <?php if ($message !== ""): ?>
+            <?php if ($message !== "") { ?>
                 <p class="manage-message success"><?php echo htmlspecialchars($message); ?></p>
-            <?php endif; ?>
+            <?php } ?>
 
             <div class="p-card">
                 <h2 id="settingsTitle">Password Settings</h2>

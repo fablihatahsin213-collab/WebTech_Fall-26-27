@@ -28,11 +28,11 @@
             <h1>Manage Users</h1>
             <p>Search and manage user accounts</p>
 
-            <?php if ($message !== ""): ?>
+            <?php if ($message !== "") { ?>
                 <p class="manage-message <?php echo $messageType === "error" ? "error" : "success"; ?>">
                     <?php echo htmlspecialchars($message); ?>
                 </p>
-            <?php endif; ?>
+            <?php } ?>
 
             <form class="srch" method="get" action="">
                 <input
@@ -124,12 +124,12 @@
                             </tr>
                         </thead>
                         <tbody>
-                            <?php if (!$users): ?>
+                            <?php if (!$users) { ?>
                                 <tr>
                                     <td colspan="6">No users found. Add a user above to get started.</td>
                                 </tr>
-                            <?php else: ?>
-                                <?php foreach ($users as $user): ?>
+                            <?php } else { ?>
+                                <?php foreach ($users as $user) { ?>
                                     <?php $recordId = (int) $user["id"]; ?>
                                     <tr>
                                         <td>
@@ -145,26 +145,26 @@
                                         <td><?php echo htmlspecialchars($user["department"]); ?></td>
                                         <td>
                                             <select name="user_types[<?php echo $recordId; ?>]">
-                                                <?php foreach ($userTypes as $userType): ?>
+                                                <?php foreach ($userTypes as $userType) { ?>
                                                     <option
                                                         value="<?php echo htmlspecialchars($userType); ?>"
                                                         <?php echo $user["user_type"] === $userType ? "selected" : ""; ?>
                                                     >
                                                         <?php echo htmlspecialchars(ucwords(str_replace("-", " ", $userType))); ?>
                                                     </option>
-                                                <?php endforeach; ?>
+                                                <?php } ?>
                                             </select>
                                         </td>
                                         <td>
                                             <select name="statuses[<?php echo $recordId; ?>]">
-                                                <?php foreach ($userStatuses as $status): ?>
+                                                <?php foreach ($userStatuses as $status) { ?>
                                                     <option
                                                         value="<?php echo htmlspecialchars($status); ?>"
                                                         <?php echo $user["status"] === $status ? "selected" : ""; ?>
                                                     >
                                                         <?php echo htmlspecialchars(ucfirst($status)); ?>
                                                     </option>
-                                                <?php endforeach; ?>
+                                                <?php } ?>
                                             </select>
                                         </td>
                                         <td>
@@ -176,8 +176,8 @@
                                             </button>
                                         </td>
                                     </tr>
-                                <?php endforeach; ?>
-                            <?php endif; ?>
+                                <?php } ?>
+                            <?php } ?>
                         </tbody>
                     </table>
                 </div>

@@ -1,25 +1,5 @@
 <?php
 require_once __DIR__ . "/../../Controller/AdminDashboardController.php";
-
-$adminName = isset($_SESSION["admin_name"]) && is_string($_SESSION["admin_name"])
-    ? $_SESSION["admin_name"]
-    : "Administrator";
-$adminEmail = isset($_SESSION["email"]) && is_string($_SESSION["email"])
-    ? $_SESSION["email"]
-    : "";
-$adminId = isset($_SESSION["admin_id"]) && (is_int($_SESSION["admin_id"]) || is_string($_SESSION["admin_id"]))
-    ? (string)$_SESSION["admin_id"]
-    : "";
-$departmentValue = isset($_SESSION["department"]) && is_string($_SESSION["department"])
-    ? $_SESSION["department"]
-    : "";
-$departmentNames = [
-    "student-accounts" => "Student Accounts",
-    "marketplace" => "Marketplace",
-    "support" => "Customer Support"
-];
-$department = $departmentNames[$departmentValue] ?? ($departmentValue !== "" ? $departmentValue : "Not assigned");
-$dashboardDate = date("M j, Y");
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -49,7 +29,7 @@ $dashboardDate = date("M j, Y");
         <div class="dash-main">
             <h1>Dashboard</h1>
             <p class="dash-desc">Administrator account overview and quick links.</p>
-            <p>Welcome, <?php echo htmlspecialchars($adminName); ?><?php if ($adminEmail !== ""): ?> (<?php echo htmlspecialchars($adminEmail); ?>)<?php endif; ?></p>
+            <p>Welcome, <?php echo htmlspecialchars($adminName); ?><?php if ($adminEmail !== "") { ?> (<?php echo htmlspecialchars($adminEmail); ?>)<?php } ?></p>
 
             <div class="dash-sum">
                 <div class="sum-card">

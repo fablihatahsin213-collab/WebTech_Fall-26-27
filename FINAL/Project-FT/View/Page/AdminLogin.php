@@ -24,8 +24,12 @@ include "../../Controller/AdminLoginController.php";
 
             <div class="log-card">
                 <h2 id="loginTitle">Log in to your account</h2>
-                <?php if ($registrationMessage !== ""): ?><p class="manage-message success"><?php echo htmlspecialchars($registrationMessage); ?></p><?php endif; ?>
-                <?php if ($Message !== ""): ?><p class="set-err"><?php echo htmlspecialchars($Message); ?></p><?php endif; ?>
+                <?php if ($registrationMessage !== "") { ?>
+                    <p class="manage-message success"><?php echo htmlspecialchars($registrationMessage); ?></p>
+                <?php } ?>
+                <?php if ($Message !== "") { ?>
+                    <p class="set-err"><?php echo htmlspecialchars($Message); ?></p>
+                <?php } ?>
                 <form id="loginForm" method="post" action="">
                     <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($csrfToken); ?>">
                     <div class="log-field">
